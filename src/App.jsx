@@ -1,5 +1,21 @@
+import { movies } from "./assets/Data/Data.js";
+
 function App() {
-  return <h1>Hello</h1>;
+  console.log("MOVIES:", movies);
+
+  return (
+    <ul>
+      {movies.map((movie) => (
+        <li key={movie.id}>
+          <img src={movie.poster_path} alt={movie.title} />
+          <h3>{movie.title}</h3>
+          <p>
+            {movie.category} • {movie.matureRating}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default App;
