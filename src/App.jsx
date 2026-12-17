@@ -1,20 +1,31 @@
-import { movies } from "./assets/Data/Data.js";
+import { useEffect, useState } from "react";
+import instance from "./utility/MovieInstance";
+import requests from "./utility/requestUrl";
 
 function App() {
-  console.log("MOVIES:", movies);
+  const [movies, setMovies] = useState([]);
+
+  useEffect(() => {
+    instance
+      .get(requests.fetchTrending, {
+        params: {
+          api_key: import.meta.env.VITE_TMDB_API_KEY,
+        },
+      })
+      .then((response) => {
+        setMovies(response.data.results);
+        console.log("TMDB MOVIES:", response.data.results);
+      })
+      .catch((error) => {
+        console.error("Error fetching movies:", error);
+      });
+  }, []);
 
   return (
-    <ul>
-      {movies.map((movie) => (
-        <li key={movie.id}>
-          <img src={movie.poster_path} alt={movie.title} />
-          <h3>{movie.title}</h3>
-          <p>
-            {movie.category} • {movie.matureRating}
-          </p>
-        </li>
-      ))}
-    </ul>
+    <div>
+      <h1>TMDB API Test</h1>
+      <p>Movies fetched: {movies.length}</p>
+    </div>
   );
 }
 
