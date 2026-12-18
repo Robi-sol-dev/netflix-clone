@@ -26,7 +26,7 @@ function Header() {
 
   return (
     <header className={`${styles.header} ${IsScrolled ? styles.scrolled : ""}`}>
-      <div className={styles.container}>
+      <div className={styles.headerContainer}>
         <img className={styles.logo} src={logo} alt="" />
 
         <nav className={styles.nav}>

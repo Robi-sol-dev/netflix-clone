@@ -34,7 +34,7 @@ const footerLinks = [
 function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.container}>
+      <div className={styles.footerContainer}>
         {/* Social Media Icons */}
         <div className={styles.socialLinks}>
           {socialLinks.map(({ name, icon: Icon, url }) => (
