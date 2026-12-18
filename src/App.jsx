@@ -1,6 +1,4 @@
-import { useEffect, useState } from "react";
-import instance from "./utility/MovieInstance";
-import requests from "./utility/requestUrl";
+
 import Header from "./Components/Header/Header";
 
 

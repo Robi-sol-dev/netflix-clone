@@ -1,82 +1,105 @@
-import { useEffect, useState } from "react";
+import react, { useState, useEffect } from "react";
+import logo from "../../assets/image/logo.png";
+import { Link } from "react-router-dom";
+import { Search, Bell, User, ChevronDown } from "lucide-react";
 import styles from "./Header.module.css";
 
 function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isDropDowned, setisDropDowned] = useState(false);
+
+  const [IsScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      if (window.scrollY > 50) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
     };
-
     window.addEventListener("scroll", handleScroll);
-
-    // Check the initial scroll position
-    handleScroll();
-
-    // Cleanup
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
-  const navLinks = [
-    "Home",
-    "TV Shows",
-    "Movies",
-    "New & Popular",
-    "My List",
-    "Browse by Language",
-  ];
-
   return (
-    <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
-      <div className={styles.leftSection}>
-        <h1 className={styles.logo}>NETFLIX</h1>
+    <header className={`${styles.header} ${IsScrolled ? styles.scrolled : ""}`}>
+      <div className={styles.container}>
+        <img className={styles.logo} src={logo} alt="" />
 
-        <nav className={styles.navigation}>
-          <ul>
-            {navLinks.map((link) => (
-              <li key={link}>
-                <a href="#">{link}</a>
-              </li>
-            ))}
-          </ul>
+        <nav className={styles.nav}>
+          <Link to="" className={styles.navLink}>
+            Home
+          </Link>
+          <Link to="" className={styles.navLink}>
+            Tv shows
+          </Link>
+          <Link to="" className={styles.navLink}>
+            Movies
+          </Link>
+          <Link to="" className={styles.navLink}>
+            New & PopulLinkr
+          </Link>
+          <Link to="" className={styles.navLink}>
+            My List
+          </Link>
+          <Link to="" className={styles.navLink}>
+            Browse by Language
+          </Link>
         </nav>
-      </div>
 
-      <div className={styles.rightSection}>
-        {/* Search */}
-        <button className={styles.iconButton} aria-label="Search">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m16 16 5 5" />
-          </svg>
-        </button>
+        {/* right side section */}
 
-        {/* Notifications */}
-        <button className={styles.iconButton} aria-label="Notifications">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z" />
-            <path d="M10 21h4" />
-          </svg>
-          <span className={styles.notificationDot}></span>
-        </button>
+        <div className={styles.rightSection}>
+          {/* Search */}
 
-        {/* Profile */}
-        <button className={styles.profileButton} aria-label="Profile">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="8" r="3" />
-            <path d="M6 20v-2a6 6 0 0 1 12 0v2Z" />
-          </svg>
-        </button>
+          <div className={styles.searchContainer}>
+            <button
+              className={styles.searchButton}
+              onClick={() => setIsSearchOpen(!isSearchOpen)}
+            >
+              <Search size={20} />
+              {isSearchOpen && (
+                <input
+                  type="text"
+                  placeholder="Movie title"
+                  className={styles.searchInput}
+                />
+              )}
+            </button>
+          </div>
 
-        {/* Dropdown arrow */}
-        <button className={styles.dropdownButton} aria-label="Profile menu">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
+          {/* Notification */}
+          <button className={styles.iconButton}>
+            <Bell size={20} />
+            <span className={styles.notificationBadge}>4</span>
+          </button>
+
+          {/* User profile */}
+          <div className={styles.profileContainer}>
+            <button
+              className={styles.profileButton}
+              onClick={() => {
+                setisDropDowned(!isDropDowned);
+              }}
+            >
+              <div className={styles.profileAvatar}>
+                <User size={20} />
+              </div>
+              <ChevronDown size={20} />
+            </button>
+            {isDropDowned && (
+              <div className={styles.ProfileMenu}>
+                <Link className={styles.ProfileMenuItem}>Account</Link>
+                <Link className={styles.ProfileMenuItem}>help center</Link>
+                <hr className={styles.profileMenuDivider} />
+                <button className={styles.ProfileMenuItem}>Sign out</button>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </header>
   );
