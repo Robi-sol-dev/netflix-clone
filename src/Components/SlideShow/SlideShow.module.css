@@ -5,10 +5,10 @@
 }
 
 .title {
-    font-size: 20px;
-    font-weight: 600;
     margin-bottom: 12px;
     padding: 0 50px;
+    font-size: 20px;
+    font-weight: 600;
 }
 
 .sliderWrapper {
@@ -32,6 +32,7 @@
     position: relative;
     height: auto;
     z-index: 1;
+    transition: z-index 0s;
 }
 
 .sliderWrapper :global(.swiper-slide:hover) {
@@ -55,7 +56,11 @@
     background: rgba(0, 0, 0, 0.7);
     cursor: pointer;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.arrow:hover {
+    background: rgba(0, 0, 0, 0.9);
 }
 
 .prev {
@@ -76,6 +81,12 @@
 .arrow:disabled {
     opacity: 0;
     pointer-events: none;
+}
+
+.arrow:focus-visible {
+    opacity: 1;
+    outline: 2px solid white;
+    outline-offset: -3px;
 }
 
 
@@ -100,5 +111,14 @@
 @media (max-width: 480px) {
     .arrow {
         display: none;
+    }
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .arrow {
+        transition: none;
     }
 }

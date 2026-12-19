@@ -5,8 +5,8 @@
     border-radius: 5px;
     overflow: hidden;
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
     transform-origin: center center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     z-index: 1;
 }
 
@@ -25,6 +25,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.4s ease;
 }
 
 .imageFallback {
@@ -39,14 +40,14 @@
 }
 
 
-/* Details */
+/* Movie details */
 
 .movieDetails {
     max-height: 0;
     opacity: 0;
     padding: 0 10px;
     overflow: hidden;
-    transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+    transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s ease;
 }
 
 
@@ -60,6 +61,9 @@
     }
     .movieCard:hover .imageWrapper {
         height: 165px;
+    }
+    .movieCard:hover .imageWrapper img {
+        transform: scale(1.03);
     }
     .movieCard:hover .movieDetails {
         max-height: 180px;
@@ -89,12 +93,13 @@
 .iconButton {
     width: 29px;
     height: 29px;
-    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .playButton {
@@ -105,6 +110,7 @@
 
 .playButton:hover {
     background: #ddd;
+    transform: scale(1.08);
 }
 
 .iconButton {
@@ -119,6 +125,16 @@
     color: black;
 }
 
+.iconButton:hover {
+    transform: scale(1.08);
+}
+
+.playButton:focus-visible,
+.iconButton:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
 
 /* Movie information */
 
@@ -127,9 +143,9 @@
 }
 
 .movieTitle {
+    margin: 0 0 7px;
     font-size: 13px;
     font-weight: 600;
-    margin: 0 0 7px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -140,9 +156,9 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 7px;
-    font-size: 10px;
-    color: #d2d2d2;
     margin-bottom: 7px;
+    color: #d2d2d2;
+    font-size: 10px;
 }
 
 .rating {
@@ -151,8 +167,8 @@
 }
 
 .quality {
-    border: 1px solid #777;
     padding: 1px 4px;
+    border: 1px solid #777;
     border-radius: 2px;
     font-size: 9px;
 }
@@ -161,8 +177,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    font-size: 10px;
     color: #d2d2d2;
+    font-size: 10px;
 }
 
 .dot {
@@ -182,7 +198,7 @@
 }
 
 
-/* Small Mobile */
+/* Small mobile */
 
 @media (max-width: 480px) {
     .imageWrapper {
@@ -198,7 +214,7 @@
 }
 
 
-/* Touch devices: keep cards compact */
+/* Touch devices */
 
 @media (hover: none) {
     .movieCard {
@@ -206,5 +222,19 @@
     }
     .movieDetails {
         display: none;
+    }
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .movieCard,
+    .imageWrapper,
+    .imageWrapper img,
+    .movieDetails,
+    .playButton,
+    .iconButton {
+        transition: none;
     }
 }
