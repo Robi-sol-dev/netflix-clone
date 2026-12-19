@@ -2,4 +2,23 @@
     width: 100%;
     background: #111;
     overflow: hidden;
+    padding-bottom: 20px;
+}
+
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+    .displayRow {
+        padding-bottom: 15px;
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+    .displayRow {
+        padding-bottom: 10px;
+    }
 }

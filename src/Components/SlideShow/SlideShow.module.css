@@ -16,37 +16,37 @@
     width: 100%;
 }
 
+
+/* Swiper container */
+
 .sliderWrapper :global(.swiper) {
     width: 100%;
     padding: 10px 50px;
+    overflow: visible;
 }
 
-.movieCard {
-    width: 100%;
-    height: 130px;
-    overflow: hidden;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: transform 0.3s ease;
+
+/* Individual slides */
+
+.sliderWrapper :global(.swiper-slide) {
+    position: relative;
+    height: auto;
+    z-index: 1;
 }
 
-.movieCard img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+.sliderWrapper :global(.swiper-slide:hover) {
+    z-index: 20;
 }
 
-.movieCard:hover {
-    transform: scale(1.05);
-}
+
+/* Navigation arrows */
 
 .arrow {
     position: absolute;
     top: 0;
     height: 100%;
     width: 45px;
-    z-index: 10;
+    z-index: 30;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -66,6 +66,9 @@
     right: 0;
 }
 
+
+/* Show arrows on hover */
+
 .sliderWrapper:hover .arrow:not(:disabled) {
     opacity: 1;
 }
@@ -75,6 +78,9 @@
     pointer-events: none;
 }
 
+
+/* Tablet */
+
 @media (max-width: 768px) {
     .title {
         padding: 0 20px;
@@ -83,16 +89,16 @@
     .sliderWrapper :global(.swiper) {
         padding: 10px 20px;
     }
-    .movieCard {
-        height: 105px;
+    .arrow {
+        width: 35px;
     }
 }
+
+
+/* Mobile */
 
 @media (max-width: 480px) {
     .arrow {
         display: none;
-    }
-    .movieCard {
-        height: 90px;
     }
 }

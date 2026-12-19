@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import "swiper/css";
 import styles from "./SlideShow.module.css";
+import MovieCard from "../MovieCard/MovieCard.jsx";
 
 function SlideShow({ title, movies = [] }) {
   const prevRef = useRef(null);
@@ -47,18 +48,7 @@ function SlideShow({ title, movies = [] }) {
         >
           {movies.map((movie) => (
             <SwiperSlide key={movie.id}>
-              <div className={styles.movieCard}>
-                <img
-                  src={
-                    movie.backdrop_path
-                      ? `https://image.tmdb.org/t/p/w500${movie.backdrop_path}`
-                      : movie.poster_path
-                        ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
-                        : ""
-                  }
-                  alt={movie.title || movie.name || "Movie"}
-                />
-              </div>
+              <MovieCard movie={movie} />
             </SwiperSlide>
           ))}
         </Swiper>
@@ -66,6 +56,7 @@ function SlideShow({ title, movies = [] }) {
         {/* Previous button */}
         <button
           ref={prevRef}
+          type="button"
           className={`${styles.arrow} ${styles.prev}`}
           aria-label="Previous movies"
         >
@@ -75,6 +66,7 @@ function SlideShow({ title, movies = [] }) {
         {/* Next button */}
         <button
           ref={nextRef}
+          type="button"
           className={`${styles.arrow} ${styles.next}`}
           aria-label="Next movies"
         >
