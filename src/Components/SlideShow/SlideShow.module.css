@@ -1,0 +1,98 @@
+.row {
+    width: 100%;
+    padding: 15px 0;
+    color: white;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding: 0 50px;
+}
+
+.sliderWrapper {
+    position: relative;
+    width: 100%;
+}
+
+.sliderWrapper :global(.swiper) {
+    width: 100%;
+    padding: 10px 50px;
+}
+
+.movieCard {
+    width: 100%;
+    height: 130px;
+    overflow: hidden;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.movieCard img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.movieCard:hover {
+    transform: scale(1.05);
+}
+
+.arrow {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 45px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.prev {
+    left: 0;
+}
+
+.next {
+    right: 0;
+}
+
+.sliderWrapper:hover .arrow:not(:disabled) {
+    opacity: 1;
+}
+
+.arrow:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .title {
+        padding: 0 20px;
+        font-size: 17px;
+    }
+    .sliderWrapper :global(.swiper) {
+        padding: 10px 20px;
+    }
+    .movieCard {
+        height: 105px;
+    }
+}
+
+@media (max-width: 480px) {
+    .arrow {
+        display: none;
+    }
+    .movieCard {
+        height: 90px;
+    }
+}

@@ -3,6 +3,7 @@ import logo from "../../assets/image/logo.png";
 import { Link } from "react-router-dom";
 import { Search, Bell, User, ChevronDown } from "lucide-react";
 import styles from "./Header.module.css";
+import SlideShow from "../DisplayRow/DisplayRow.jsx";
 
 function Header() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
